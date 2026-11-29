@@ -133,6 +133,41 @@
     .agenda-card{margin:40px auto 0;max-width:640px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center;padding:36px 28px 12px}
     .agenda-open{min-width:260px}
     .agenda-fallback{padding:18px 24px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);text-align:center}
+
+    /* ---------- Formulario de reserva premium ---------- */
+    .booking-form{margin:40px auto 0;max-width:680px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:28px 26px 24px;text-align:left}
+    .booking-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+    .booking-head strong{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+    .booking-head span{color:#16a34a;font-size:.88rem;font-weight:700}
+    .booking-label{display:block;font-size:.85rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#3a3a3a;margin:18px 0 8px}
+    .booking-input{width:100%;min-height:54px;padding:0 16px;border:1.5px solid #d4d4d4;border-radius:12px;background:#fff;font-size:1rem;color:var(--ink)}
+    .booking-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,80,255,.15)}
+    select.booking-input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b0b0b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+    .booking-cal{border:1px solid var(--line);border-radius:16px;padding:18px}
+    .booking-cal-head{display:flex;align-items:center;justify-content:space-between;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+    .booking-cal-nav{display:flex;gap:10px}
+    .booking-cal-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:1.1rem;line-height:1;cursor:pointer}
+    .booking-cal-nav button:disabled{opacity:.35;cursor:default}
+    .booking-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px}
+    .booking-day{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 2px;text-align:center;cursor:pointer;font-size:.8rem;font-weight:700;color:#3a3a3a;line-height:1.35}
+    .booking-day b{display:block;font-size:1.05rem;color:var(--ink)}
+    .booking-day.selected{background:#000;border-color:#000;color:#fff}
+    .booking-day.selected b{color:#fff}
+    .booking-day:disabled{opacity:.35;cursor:default}
+    .booking-tz{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+    .booking-tz b{color:var(--blue)}
+    .booking-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+    .booking-slot{min-height:52px;border:1px solid var(--line);border-radius:12px;background:#f4f4f5;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+    .booking-slot.selected{background:#000;border-color:#000;color:#fff}
+    .booking-slot:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+    .booking-error{margin-top:16px;padding:12px 14px;border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:.9rem;font-weight:600}
+    .booking-submit{width:100%;margin-top:22px;min-height:56px;font-size:1.02rem}
+    .booking-submit:disabled{opacity:.6;cursor:default}
+    .booking-fallback{margin-top:16px;text-align:center;font-size:.88rem;color:var(--muted)}
+    .booking-fallback a{color:var(--blue);font-weight:700}
+    .booking-success{margin:40px auto 0;max-width:680px;border:1.5px solid #bbf7d0;border-radius:20px;background:#f0fdf4;padding:32px 26px;text-align:center}
+    .booking-success strong{font-size:1.3rem;font-weight:800}
+    .booking-success p{color:var(--muted);margin-top:10px}
     .agenda-fallback a{color:var(--blue);font-weight:700}
 
     /* ---------- How it works ---------- */
@@ -251,6 +286,9 @@
       .whatsapp-float svg{width:26px;height:26px}
       .ih-modal{padding:24px 20px 22px}
       .ih-modal-title{font-size:1.45rem}
+      .booking-form{padding:22px 16px 20px}
+      .booking-days{gap:6px}
+      .booking-day{font-size:.72rem}
       footer{padding-bottom:78px}
     }
     @media(max-width:560px){
@@ -427,11 +465,43 @@
         <div class="section-heading">
           <span class="eyebrow">Agenda</span>
           <h2 id="agenda-title">Agenda tu cita, <span class="blue">aquí mismo.</span></h2>
-          <p>Revisión virtual de 30 minutos. Elige el día y la hora que te convengan — videollamada o WhatsApp, en español, sin pagar nada al reservar.</p>
+          <p>Reserva tu revisión virtual de 30 minutos. Elige el día y la hora — confirmación inmediata, en español, sin pagar nada al reservar.</p>
         </div>
-        <div class="agenda-card">
-          <button class="button agenda-open" id="agendaOpenBtn" type="button">Agenda tu cita →</button>
-          <p class="agenda-fallback">Si el calendario no abre, agenda directamente aquí: <a href="https://calendly.com/impactholdingsllc-docs/30min?primary_color=1e50ff&amp;background_color=ffffff&amp;text_color=0f2748" target="_blank" rel="noopener noreferrer">calendly.com/impactholdingsllc-docs/30min →</a></p>
+        <form class="booking-form" id="bookingForm" novalidate>
+          <div class="booking-head">
+            <strong>Reserva de Cita Oficial</strong>
+            <span>Confirmación inmediata</span>
+          </div>
+          <label class="booking-label" for="bkName">Nombre y apellido *</label>
+          <input class="booking-input" id="bkName" name="nombre" type="text" placeholder="Ej: Juan Perez" autocomplete="name" required>
+          <label class="booking-label" for="bkPhone">Teléfono / WhatsApp *</label>
+          <input class="booking-input" id="bkPhone" name="telefono" type="tel" placeholder="Ej: 908-661-2313" autocomplete="tel" required>
+          <label class="booking-label" for="bkEmail">Correo electrónico *</label>
+          <input class="booking-input" id="bkEmail" name="email" type="email" placeholder="juan@ejemplo.com" autocomplete="email" required>
+          <label class="booking-label" for="bkService">¿Qué servicio necesitas? *</label>
+          <select class="booking-input" id="bkService" name="servicio" required>
+            <option value="" selected>Elige un servicio</option>
+            <option value="W-2 Tax Return — $100">W-2 Tax Return — $100</option>
+            <option value="Uber/Lyft 1099 + millaje — $250">Uber/Lyft 1099 + millaje — $250</option>
+            <option value="LLC SERVICE — $180">LLC SERVICE — $180</option>
+            <option value="W-2 + 1099 Combo — $300">W-2 + 1099 Combo — $300</option>
+          </select>
+          <p class="booking-label">Elige el día *</p>
+          <div class="booking-cal">
+            <div class="booking-cal-head"><span id="bkMonthLabel"></span><span class="booking-cal-nav"><button type="button" id="bkPrevWeek" aria-label="Semana anterior">←</button><button type="button" id="bkNextWeek" aria-label="Semana siguiente">→</button></span></div>
+            <div class="booking-days" id="bkDays"></div>
+          </div>
+          <p class="booking-label">Elige la hora *</p>
+          <p class="booking-tz">Horarios en hora EST.</p>
+          <div class="booking-slots" id="bkSlots"></div>
+          <p class="booking-error" id="bkError" role="alert" hidden></p>
+          <button class="button booking-submit" id="bkSubmit" type="submit">Confirmar mi cita →</button>
+          <p class="booking-fallback">¿Prefieres agendar por otro lado? <a href="https://calendly.com/impactholdingsllc-docs/30min?primary_color=1e50ff&amp;background_color=ffffff&amp;text_color=0f2748" target="_blank" rel="noopener noreferrer">Agenda en Calendly →</a> o escríbenos por <a href="https://wa.me/19086612313" target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>
+        </form>
+        <div class="booking-success" id="bkSuccess" hidden>
+          <strong>¡Cita confirmada!</strong>
+          <p id="bkSuccessText"></p>
+          <p>Te escribimos por WhatsApp con el enlace de la videollamada.</p>
         </div>
       </div>
     </section>
@@ -575,7 +645,6 @@
       <p class="ih-modal-foot">📍 100% virtual · <button id="ihModalOpenLink" type="button">Toca para abrir agenda →</button></p>
     </div>
   </div>
-  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <script>
     (function(){
       var menu=document.getElementById('mobileMenu');
@@ -606,15 +675,13 @@
   <script>
     (function(){
       // Pop-up de Agenda al entrar: tarjeta de Impact Holdings, una vez por visita.
-      // El botón abre el calendario de Calendly como pop-up.
+      // El botón baja al formulario de reserva de la página.
       var overlay=document.getElementById('ihModalOverlay');
       var closeBtn=document.getElementById('ihModalClose');
       var cta=document.getElementById('ihModalCta');
       var openLink=document.getElementById('ihModalOpenLink');
-      var agendaBtn=document.getElementById('agendaOpenBtn');
       var shown=false;
       var started=false;
-      var CAL_URL='https://calendly.com/impactholdingsllc-docs/30min?primary_color=1e50ff&background_color=ffffff&text_color=0f2748';
       function seen(){
         try{ if(sessionStorage.getItem('ih-calendly-popup')) return true; }catch(e){}
         return shown;
@@ -634,16 +701,10 @@
         overlay.classList.remove('show');
         document.body.classList.remove('ih-modal-open');
       }
-      function openCalendly(){
+      function goToForm(){
         hideModal();
-        var tries=0;
-        var timer=setInterval(function(){
-          tries++;
-          if(window.Calendly && window.Calendly.initPopupWidget){
-            clearInterval(timer);
-            try{ window.Calendly.initPopupWidget({url:CAL_URL}); }catch(e){}
-          }else if(tries>=40){ clearInterval(timer); }
-        }, 300);
+        var target=document.getElementById('agenda');
+        if(target) target.scrollIntoView({behavior:'smooth'});
       }
       function start(){
         if(started) return;
@@ -653,14 +714,189 @@
       if(closeBtn) closeBtn.addEventListener('click', hideModal);
       if(overlay) overlay.addEventListener('click', function(event){ if(event.target===overlay) hideModal(); });
       document.addEventListener('keydown', function(event){ if(event.key==='Escape') hideModal(); });
-      if(cta) cta.addEventListener('click', openCalendly);
-      if(openLink) openLink.addEventListener('click', openCalendly);
-      if(agendaBtn) agendaBtn.addEventListener('click', openCalendly);
+      if(cta) cta.addEventListener('click', goToForm);
+      if(openLink) openLink.addEventListener('click', goToForm);
       if(document.readyState==='complete'){ start(); }
       else{
         document.addEventListener('DOMContentLoaded', start);
         window.addEventListener('load', start);
       }
+    })();
+  </script>
+  <script>
+    (function(){
+      // Reserva premium: formulario -> Cloudflare Worker -> Notion (base Clientes).
+      var WORKER_URL='https://impact-holdings-bookings.mr-robertbatistajerez.workers.dev';
+      var form=document.getElementById('bookingForm');
+      if(!form) return;
+      var daysEl=document.getElementById('bkDays');
+      var slotsEl=document.getElementById('bkSlots');
+      var monthEl=document.getElementById('bkMonthLabel');
+      var prevBtn=document.getElementById('bkPrevWeek');
+      var nextBtn=document.getElementById('bkNextWeek');
+      var errEl=document.getElementById('bkError');
+      var submitBtn=document.getElementById('bkSubmit');
+      var successEl=document.getElementById('bkSuccess');
+      var successText=document.getElementById('bkSuccessText');
+      var OPEN_DAYS=[1,2,3,4,5,6]; // lun-sab; domingo cerrado
+      var SLOT_TIMES=['13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30']; // 1:00-4:30 PM ET
+      var HORIZON_DAYS=14;
+      var WEEKDAYS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+      var selectedDay=null;
+      var selectedTime=null;
+      var weekOffset=0;
+      var bookedCache={};
+      var fetchedDays={};
+      function pad(n){ return (n<10?'0':'')+n; }
+      function isoDate(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+      function etParts(date){
+        var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(date);
+        var o={}; p.forEach(function(x){ o[x.type]=x.value; }); return o;
+      }
+      function etNowMinutes(){
+        var p=etParts(new Date());
+        return parseInt(p.hour,10)*60+parseInt(p.minute,10);
+      }
+      function etTodayISO(){
+        var p=etParts(new Date());
+        return p.year+'-'+p.month+'-'+p.day;
+      }
+      function etOffsetString(date){
+        var off='-05:00';
+        var s=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',timeZoneName:'shortOffset'}).formatToParts(date);
+        s.forEach(function(x){
+          if(x.type==='timeZoneName'){
+            var m=/GMT([+-]\d+)/.exec(x.value);
+            if(m){ var h=parseInt(m[1],10); off=(h<0?'-':'+')+pad(Math.abs(h))+':00'; }
+          }
+        });
+        return off;
+      }
+      function openDays(){
+        var p=etParts(new Date());
+        var d=new Date(parseInt(p.year,10),parseInt(p.month,10)-1,parseInt(p.day,10),12,0,0);
+        var out=[];
+        while(out.length<HORIZON_DAYS){
+          if(OPEN_DAYS.indexOf(d.getDay())!==-1) out.push(new Date(d));
+          d.setDate(d.getDate()+1);
+        }
+        return out;
+      }
+      var days=openDays();
+      function showErr(msg){ errEl.textContent=msg; errEl.hidden=false; }
+      function clearErr(){ errEl.textContent=''; errEl.hidden=true; }
+      function fmtTime12(hhmm){
+        var h=parseInt(hhmm.slice(0,2),10), m=hhmm.slice(3,5);
+        var ap=h>=12?'PM':'AM'; var h12=h%12||12;
+        return h12+':'+m+' '+ap;
+      }
+      function renderDays(){
+        var start=weekOffset*7;
+        var week=days.slice(start,start+7);
+        var first=week[0];
+        monthEl.textContent=first.toLocaleDateString('es-ES',{month:'long',year:'numeric'}).replace(/^\w/,function(c){ return c.toUpperCase(); });
+        daysEl.innerHTML='';
+        week.forEach(function(d){
+          var iso=isoDate(d);
+          var b=document.createElement('button');
+          b.type='button'; b.className='booking-day'; b.dataset.date=iso;
+          b.innerHTML=WEEKDAYS[d.getDay()]+'<b>'+d.getDate()+'</b>';
+          if(iso===selectedDay) b.classList.add('selected');
+          b.addEventListener('click',function(){ selectDay(iso); });
+          daysEl.appendChild(b);
+        });
+        prevBtn.disabled=weekOffset===0;
+        nextBtn.disabled=start+7>=days.length;
+      }
+      function selectDay(iso){
+        selectedDay=iso; selectedTime=null;
+        renderDays(); renderSlots();
+      }
+      function renderSlots(){
+        slotsEl.innerHTML='';
+        if(!selectedDay){
+          slotsEl.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:.9rem">Primero elige un día.</p>';
+          return;
+        }
+        var todayISO=etTodayISO();
+        var nowMin=etNowMinutes();
+        var booked=bookedCache[selectedDay]||[];
+        SLOT_TIMES.forEach(function(t){
+          var b=document.createElement('button');
+          b.type='button'; b.className='booking-slot'; b.textContent=fmtTime12(t);
+          var mins=parseInt(t.slice(0,2),10)*60+parseInt(t.slice(3,5),10);
+          var past=selectedDay===todayISO && mins<=nowMin+30;
+          var taken=booked.indexOf(t)!==-1;
+          if(past||taken) b.disabled=true;
+          if(t===selectedTime) b.classList.add('selected');
+          b.addEventListener('click',function(){
+            selectedTime=t;
+            slotsEl.querySelectorAll('.booking-slot').forEach(function(x){ x.classList.remove('selected'); });
+            b.classList.add('selected'); clearErr();
+          });
+          slotsEl.appendChild(b);
+        });
+        if(WORKER_URL && !fetchedDays[selectedDay]){
+          fetchedDays[selectedDay]=true;
+          loadBooked(selectedDay);
+        }
+      }
+      function loadBooked(iso){
+        fetch(WORKER_URL+'/slots?date='+iso).then(function(r){ return r.json(); }).then(function(j){
+          if(j && j.date===iso && Array.isArray(j.booked)){
+            bookedCache[iso]=j.booked;
+            if(iso===selectedDay) renderSlots();
+          }
+        }).catch(function(){});
+      }
+      prevBtn.addEventListener('click',function(){ if(weekOffset>0){ weekOffset--; renderDays(); } });
+      nextBtn.addEventListener('click',function(){ if((weekOffset+1)*7<days.length){ weekOffset++; renderDays(); } });
+      renderDays(); renderSlots();
+      form.addEventListener('submit',function(ev){
+        ev.preventDefault(); clearErr();
+        var name=document.getElementById('bkName').value.trim();
+        var phone=document.getElementById('bkPhone').value.trim();
+        var email=document.getElementById('bkEmail').value.trim();
+        var service=document.getElementById('bkService').value;
+        var digits=phone.replace(/\D/g,'');
+        if(name.length<3) return showErr('Escribe tu nombre y apellido.');
+        if(digits.length<10) return showErr('Escribe un teléfono válido con al menos 10 dígitos.');
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('Escribe un correo válido.');
+        if(!service) return showErr('Elige el servicio que necesitas.');
+        if(!selectedDay) return showErr('Elige el día de tu cita.');
+        if(!selectedTime) return showErr('Elige la hora de tu cita.');
+        if(!WORKER_URL){
+          return showErr('La reserva en línea se está conectando. Mientras tanto, escríbenos por WhatsApp y te agendamos ahora.');
+        }
+        var dparts=selectedDay.split('-');
+        var dt=new Date(parseInt(dparts[0],10),parseInt(dparts[1],10)-1,parseInt(dparts[2],10),12,0,0);
+        var isoStart=selectedDay+'T'+selectedTime+':00'+etOffsetString(dt);
+        submitBtn.disabled=true; submitBtn.textContent='Reservando...';
+        fetch(WORKER_URL+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:name,telefono:phone,email:email,servicio:service,fecha:isoStart})})
+        .then(function(r){ return r.json().then(function(j){ return {status:r.status,body:j}; }); })
+        .then(function(res){
+          submitBtn.disabled=false; submitBtn.textContent='Confirmar mi cita →';
+          if(res.status===409){
+            showErr('Esa hora ya está tomada. Elige otra hora.');
+            delete fetchedDays[selectedDay];
+            loadBooked(selectedDay);
+            return;
+          }
+          if(res.status>=200 && res.status<300 && res.body && res.body.ok){
+            var dd=new Date(parseInt(dparts[0],10),parseInt(dparts[1],10)-1,parseInt(dparts[2],10));
+            var fechaTxt=dd.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+            successText.textContent='Tu cita quedó para el '+fechaTxt+' a las '+fmtTime12(selectedTime)+' (hora EST) — '+service+'.';
+            form.hidden=true; successEl.hidden=false;
+            successEl.scrollIntoView({behavior:'smooth',block:'center'});
+            return;
+          }
+          showErr((res.body && res.body.error) || 'No se pudo reservar. Inténtalo de nuevo o escríbenos por WhatsApp.');
+        })
+        .catch(function(){
+          submitBtn.disabled=false; submitBtn.textContent='Confirmar mi cita →';
+          showErr('No se pudo conectar. Revisa tu internet o escríbenos por WhatsApp y te agendamos.');
+        });
+      });
     })();
   </script>
   <a class="whatsapp-float" href="https://wa.me/19086612313?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Impact%20Holdings." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
